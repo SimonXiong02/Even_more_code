@@ -1,3 +1,5 @@
+import student_grades
+
 def get_top_student():
     top_student = None
     highest_average = 0
