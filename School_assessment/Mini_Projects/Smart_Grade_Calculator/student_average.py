@@ -1,4 +1,4 @@
-#This program calculates the average score of each students subject
+# This program calculates the average score of each students subject
 
 
 def calculate_average(students, name):

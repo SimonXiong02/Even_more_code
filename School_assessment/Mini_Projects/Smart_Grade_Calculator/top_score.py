@@ -1,4 +1,4 @@
-#This program calculates the student with the highest marks as a top student
+# This program calculates the student with the highest marks as a top student
 
 from student_average import calculate_average
 

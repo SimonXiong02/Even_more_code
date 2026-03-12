@@ -1,4 +1,4 @@
-#This program calculates a specific student score summary on all subjects
+# This program calculates a specific student score summary on all subjects
 import unittest
 
 class TestSubjectSummary(unittest.TestCase):
