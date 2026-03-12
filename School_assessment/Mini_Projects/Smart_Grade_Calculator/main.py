@@ -6,15 +6,14 @@ from subject_score_summary import subject_summary
 
 students = {}
 
-# Input (amount) students
-for i in range(1):
+for i in range(1): # Input (amount) students here
     name = input("Enter student name : ")
 
     math = int(input("Math score : "))
     science = int(input("Science score : "))
     english = int(input("English score : "))
 
-    # Subjects
+    # Subjects are listed here
     add_grade(students, name, "Math", math)
     add_grade(students, name, "Science", science)
     add_grade(students, name, "English", english)
