@@ -4,7 +4,7 @@ import unittest
 
 class TestAddStudent(unittest.TestCase):
 
-    def add_grade(name, subject, score):
+    def test_add_grade(name, subject, score):
         #If student doesn't exist, create them
         if name not in student_grades.score_data:
             student_grades.score_data[name] = {}
