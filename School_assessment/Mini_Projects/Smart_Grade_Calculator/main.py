@@ -8,15 +8,21 @@ students = {}
 
 for i in range(1): # Input (amount) students here
     name = input("Enter student name : ")
-
-    math = int(input("Math score : "))
-    science = int(input("Science score : "))
-    english = int(input("English score : "))
+    students[name] = {}
 
     # Subjects are listed here
-    add_grade(students, name, "Math", math)
-    add_grade(students, name, "Science", science)
-    add_grade(students, name, "English", english)
+    for subject in ["Math", "Science", "English"]:
+        scores = []
+        num_scores = int(input(f"How many {subject} scores for {name}?"))
+
+        for j in range(num_scores):
+            score = int(input(f"Enter {subject} score {j+1} : "))
+            scores.append(score)
+
+        students[name][subject] = scores
+
+# Print student data
+print("\nStudent Data : ")
 
 # Print Top Student
 print("\nTop Student : ", get_top_student(students))
