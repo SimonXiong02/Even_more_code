@@ -1,3 +1,4 @@
+#This program calculates the overall score of each student and the student with the highest score.
 import student_grades
 
 
