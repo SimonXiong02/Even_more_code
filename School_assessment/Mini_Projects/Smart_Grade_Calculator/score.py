@@ -3,36 +3,19 @@
 
 def calculate_average(students, name):
 
-    if name not in students:
-        return None
-
-    total = 0
-    count = 0
-
-    for subject in students[name]:
-        for score in students[name][subject]:
-            total += score
-            count += 1
-
-    if count == 0:
-        return 0
-
-    return total / count
-
-    
+    return sum(scores) / len(scores)
 
 def subject_summary(students, subject):
 
     total = 0
     count = 0
 
-    for student in students:
-        if subject in students[student]:
-            for score in students[student][subject]:
-                total += score
-                count += 1
+    for student in students.values():
+        if subject in students:
+            total += sum(subject[subject])
+            count += len(subject[subject])
 
     if count == 0:
-        print("There is no score for this subject.")
+        print("No scores for this subject.")
     else:
-        print("Average for", subject, "=", total / count)
+        print(f"{subject} class average:", round(total / count, 2))
