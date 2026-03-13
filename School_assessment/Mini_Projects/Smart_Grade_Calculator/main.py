@@ -34,7 +34,7 @@ def show_student(student_name, subjects):
     print("\nStudent : ", student_name)
     print("--------------------------")
 
-    for subject, scores in subjects.items()
+    for subject, scores in subjects.items():
         print(subject, ":", scores)
 
     average = calculate_average({student_name : subjects}, student_name)
