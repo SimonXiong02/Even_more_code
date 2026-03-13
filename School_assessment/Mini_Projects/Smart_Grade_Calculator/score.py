@@ -1,6 +1,5 @@
 # This program calculates the average score of each students subject
 
-
 def calculate_average(scores):
 
     return sum(scores) / len(scores)

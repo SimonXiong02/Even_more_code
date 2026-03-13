@@ -3,7 +3,6 @@ from student import *
 from score import *
 import student
 
-
 # Show student info
 def show_student(name, subjects):
     print("\nStudent : ", name)
@@ -23,22 +22,31 @@ def main_loop():
         if student != top_student:
             show_student(student, subjects)
 
+    subject_scores = {}
+
+    for student, subject in student_list.items():
+        for subject, scores in subject.items():
+            subject_scores.setdefault(subject, [])
+            subject_scores[subject].extend(scores)
+
+    print("\n*** Total Average in Class ***")
+    print("------------------------------")
+    for subject, scores in subject_scores.items():
+        average = sum(scores) / len(scores)
+        print(subject, "average:", round(average, 2))
+
     subject = input("\nPress enter to reveal the top student:\n")
     print("\n*** TOP STUDENT ***")
     show_student(top_student, student_list[top_student])
 
     subject_summary(student_list, subject)
 
-
-
 add_grade("Simon", "English", 85)
 add_grade("Simon", "English", 85)
 
+# print(student.student_list)
 
-print(student.student_list)
-
-
-# main_loop()
+main_loop()
 # print(student.student_list.items())
 
 # subject_scores = {}
