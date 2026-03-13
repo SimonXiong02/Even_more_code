@@ -6,7 +6,7 @@ import student
 # Show student info
 def show_student(name, subjects):
     print("\nStudent : ", name)
-    print("--------------------------")
+    print("--------------------------------------")
     for subject, scores in subjects.items():
 
         average = calculate_average(scores)
@@ -29,8 +29,8 @@ def main_loop():
             subject_scores.setdefault(subject, [])
             subject_scores[subject].extend(scores)
 
-    print("\n*** Total Average in Class ***")
-    print("------------------------------")
+    print("\n*** Total Average for Entire Class ***")
+    print("--------------------------------------")
     for subject, scores in subject_scores.items():
         average = sum(scores) / len(scores)
         print(subject, "average:", round(average, 2))

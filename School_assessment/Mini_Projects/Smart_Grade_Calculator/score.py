@@ -15,6 +15,6 @@ def subject_summary(students, subject):
             count += len(subject[subject])
 
     if count == 0:
-        print("No scores for this subject.")
+        print("No scores for this and other subjects.")
     else:
         print(f"{subject} class average:", round(total / count, 2))
