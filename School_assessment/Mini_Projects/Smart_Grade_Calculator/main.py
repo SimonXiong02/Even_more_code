@@ -4,46 +4,55 @@ from student import get_top_student
 from score import calculate_average
 from score import subject_summary
 
-from student import students_list
+from student import student_list
 
-student_index = 0
-get_top_student.highest_average_score = 0
+# Displays the subjects
+def display_subjects(subjects):
 
-def subject_loop(options):
-    for i, option in enumerate(options, start=1):
-        print(f"{i}. {option}")
+    print("Subjects : ")
+
+    for i, subject in enumerate(subjects, start=1):
+        print(f"{i}. {subject}")
+
     print("")
 
-def answer_score(current_subject, subject_len):
+# Gets valid user requests
+def get_user_choice(max_option):
     while True:
-        subject = input("Enter subject score : ").strip()
+        choice = input("Choose a subject number : ").strip()
 
-        if not subject.isdigit():
-            print("Your input is not valid! Numbers Only!")
-            continue
+        if choice.isdigit():
+            choice = int(choice)
 
-        subject = int(subject)
+            if 1 <= choice <= max_option:
+                return choice
 
-        if subject < 1 or subject > subject_len:
-            print(f"Your input is not valid! Only accepts [-1{subject_len}].")
-            continue
+        print(f"Invalid input. Enter a number between 1 and {max_option}.")
 
-        if subject - 1 == current_subject["Good"]:
-            print("\n")
-            get_top_student.highest_average_score += 1
-        else:
-            print("Incorrect input!\n")
-            break
+# Show student info
+def show_student(students_name, subjects):
+    print("\nStudent : ", students_name)
 
+    display_subjects(list(subjects.keys()))
+
+    choice = get_user_choice(len(subjects))
+
+    subject_name = list(subjects.keys())[choice - 1]
+
+    print("Scores : ", subjects[subject_name])
+    print("Average : ", calculate_average({students_name: subjects}, students_name))
+
+# Main Loop
 def main_loop():
-    for index, student_name in enumerate(students_list, start=1):
+    print("--- Student Smart Grade Calculator ---")
 
-        person = students_list[student_name]
-        print(f"{index}. {student_name}")
-        option_list = person["options"]
-        subject_loop(option_list)
-        answer_score(person, len(option_list))
+    for students_name, subjects in student_list.items():
+        show_student(students_name, subjects)
 
+        print("\n--- Class Results ---")
+        print("Top Student : ", get_top_student(student_list))
+
+        subject = input("Enter subject for summary : ")
+        subject_summary(student_list, subject)
 
 main_loop()
-subject_summary(students_list, subject_loop)
