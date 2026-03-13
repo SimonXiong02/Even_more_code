@@ -44,16 +44,19 @@ def show_student(student_name, subjects):
 
 # Main Loop
 def main_loop():
-    print("--- Student Smart Grade Calculator ---\n")
+    print("--- Student Smart Grade Records ---\n")
 
+    top_student = get_top_student(student_list)
+
+    # Print all student except the top
     for student_name, subjects in student_list.items():
-        show_student(student_name, subjects)
+        if student_name != top_student:
+            show_student(student_name, subjects)
 
-        print("\n--- Class Results ---")
-        print("Top Student : ", get_top_student(student_list))
 
-        subject = input("\nPress enter for next student : ")
-        subject_summary(student_list, subject)
+    print("--- Top Student ---")
+    subject = input("\nPress enter for next student : ")
+    show_student(top_student, student_list[top_student])
 
 
 add_grade(student_list, "Simon", "English", 85)
