@@ -1,12 +1,7 @@
 # The main program
-from student import add_grade
-from student import get_top_student
-# from student import add_grade_ex
-from student import student_list
+from student import *
+from score import *
 import student
-from score import calculate_average
-from score import subject_summary
-import score
 
 
 # Show student info
@@ -36,15 +31,22 @@ def main_loop():
 
 
 
-# add_grade(student_list, "Simon", "English", 85)
-# add_grade(student_list, "Simon", "English", 85)
-
-# add_grade_ex("Simon", "English", 85)
-# add_grade_ex("Simon", "English", 90)
-# add_grade_ex("Simon", "Math", 79)
-# add_grade_ex("Simon", "Math", 86)
-
-# print(student.student_list)
+add_grade("Simon", "English", 85)
+add_grade("Simon", "English", 85)
 
 
-main_loop()
+print(student.student_list)
+
+
+# main_loop()
+# print(student.student_list.items())
+
+# subject_scores = {}
+
+# for student, subjects in student_list.items():
+    # print(student, "=>", subjects)
+    # for subject, scores in subjects.items():
+        # print(subject, "**", scores)
+
+        # subject_scores.setdefault(subject, [])
+        # subject_scores[subject].extend(scores)

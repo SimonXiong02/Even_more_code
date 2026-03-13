@@ -20,10 +20,6 @@ def add_grade(name, subject, score):
     student_list[name].setdefault(subject, [])
     student_list[name][subject].append(score)
 
-def add_grade_ex(name, subject, score):
-    # If student doesn't exist, create them
-    student_list[name][subject].append(score)
-
 def get_top_student(students):
     top_student = None
     highest_average_score = 0
