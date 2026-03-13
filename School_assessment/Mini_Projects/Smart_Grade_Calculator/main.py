@@ -30,29 +30,29 @@ def get_user_choice(max_option):
         print(f"Invalid input. Enter a number between 1 and {max_option}.")
 
 # Show student info
-def show_student(students_name, subjects):
-    print("\nStudent : ", students_name)
+def show_student(student_name, subjects):
+    print("\nStudent : ", student_name)
+    print("--------------------------")
 
-    display_subjects(list(subjects.keys()))
+    for subject, scores in subjects.items()
+        print(subject, ":", scores)
 
-    choice = get_user_choice(len(subjects))
+    average = calculate_average({student_name : subjects}, student_name)
 
-    subject_name = list(subjects.keys())[choice - 1]
-
-    print("Scores : ", subjects[subject_name])
-    print("Average : ", calculate_average({students_name: subjects}, students_name))
+    print("Average score : ", round(average, 2))
+    print("")
 
 # Main Loop
 def main_loop():
-    print("--- Student Smart Grade Calculator ---")
+    print("--- Student Smart Grade Calculator ---\n")
 
-    for students_name, subjects in student_list.items():
-        show_student(students_name, subjects)
+    for student_name, subjects in student_list.items():
+        show_student(student_name, subjects)
 
         print("\n--- Class Results ---")
         print("Top Student : ", get_top_student(student_list))
 
-        subject = input("Enter subject for summary : ")
+        subject = input("\nEnter subject for summary : ")
         subject_summary(student_list, subject)
 
 main_loop()
