@@ -1,57 +1,49 @@
 # The main program
-from add_student import add_grade
-from student_average import calculate_average
-from top_score import get_top_student
-from subject_score_summary import subject_summary
+from student import add_grade
+from student import get_top_student
+from score import calculate_average
+from score import subject_summary
 
-students = {}
+from student import students_list
 
-for i in range(1): # Input (amount) students here
+student_index = 0
+get_top_student.highest_average_score = 0
 
-    while True: #Checks if a integar is entered into the name
-        name = str(input("Enter student name : "))
-        if name.isalpha():
-            break
+def subject_loop(options):
+    for i, option in enumerate(options, start=1):
+        print(f"{i}. {option}")
+    print("")
+
+def answer_score(current_subject, subject_len):
+    while True:
+        subject = input("Enter subject score : ").strip()
+
+        if not subject.isdigit():
+            print("Your input is not valid! Numbers Only!")
+            continue
+
+        subject = int(subject)
+
+        if subject < 1 or subject > subject_len:
+            print(f"Your input is not valid! Only accepts [-1{subject_len}].")
+            continue
+
+        if subject - 1 == current_subject["Good"]:
+            print("\n")
+            get_top_student.highest_average_score += 1
         else:
-            print("Enter letters only!")
+            print("Incorrect input!\n")
+            break
 
-    students[name] = {}
+def main_loop():
+    for index, student_name in enumerate(students_list, start=1):
 
-
-
-    for subject in ["Math", "Science", "English"]: # Subjects are listed here
-
-        while True: # Checks if the amount of scores per subject is a number
-            num_scores = input(f"How many {subject} scores for {name}? : ")
-            if num_scores.isdigit():
-                num_scores = int(num_scores)
-                break
-            else:
-                print("Enter integars(numbers) only!")
-
-        scores = []
-
-        for j in range(num_scores): # Validate score input
-
-            while True: # Checks if score is number
-                score = input(f"Enter {subject} score {j+1} : ")
-                if score.isdigit():
-                    scores.append(int(score))
-                    break
-                else:
-                    print("Score must be a integar!")
+        person = students_list[student_name]
+        print(f"{index}. {student_name}")
+        option_list = person["options"]
+        subject_loop(option_list)
+        answer_score(person, len(option_list))
 
 
-        students[name][subject] = scores
-
-
-
-# Print student data
-print("\nStudent Data : ")
-print(students)
-
-# Print Top Student
-print("\nTop Student : ", get_top_student(students))
-
-# Print Student result summary
-subject_summary(students, "Math", "English", "Science")
+main_loop()
+subject_summary(students_list, subject_loop)
