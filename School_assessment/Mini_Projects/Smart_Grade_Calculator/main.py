@@ -52,7 +52,9 @@ def main_loop():
         print("\n--- Class Results ---")
         print("Top Student : ", get_top_student(student_list))
 
-        subject = input("\nEnter subject for summary : ")
+        subject = input("\nPress enter for next student : ")
         subject_summary(student_list, subject)
 
+
+add_grade(student_list, "Simon", "English", 85)
 main_loop()
