@@ -7,10 +7,23 @@ import student
 def show_student(name, subjects):
     print("\nStudent : ", name)
     print("--------------------------------------")
+
+    total = 0
+    count = 0
+
     for subject, scores in subjects.items():
 
-        average = calculate_average(scores)
-        print(f"{subject} Scores: {scores} Average: {round(average, 2)}")
+        # Prints out all subject averages per student
+        subject_average = calculate_average(scores)
+        print(f"{subject} Scores: {scores} Average: {round(subject_average, 2)}")
+
+        total += sum(scores)
+        count += len(scores)
+
+    # Prints out the overall average
+    overall_average = total / count
+    print("--------------------------------------")
+    print("Overall Average:", round(overall_average, 2))
 
 # Main Loop
 def main_loop():
