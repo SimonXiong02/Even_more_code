@@ -6,7 +6,7 @@ import utility
 
 # Show student info
 def show_student(name, subjects):
-    print("\nStudent : ", name)
+    print("\nStudent: ", name)
     print("--------------------------------------")
 
     total = 0
@@ -36,20 +36,22 @@ def main_loop():
         if student != top_student:
             show_student(student, subjects)
 
+    # Prints total average score for entire class
     subject_scores = {}
 
-    for student, subject in student_list.items():
-        for subject, scores in subject.items():
+    for student, subjects in student_list.items():
+        for subject, scores in subjects.items():
             subject_scores.setdefault(subject, [])
             subject_scores[subject].extend(scores)
 
     print(utility.BLUE + "\n*** Total Average for Entire Class ***" + utility.RESET)
     print("--------------------------------------")
     for subject, scores in subject_scores.items():
-        average = sum(scores) / len(scores)
+        average = calculate_average(scores)
         print(subject, "average:", round(average, 2))
     print("--------------------------------------")
 
+    # Print Top Student
     subject = input("\nPress enter to reveal the top student:\n")
     print(utility.RED + "\n*** TOP STUDENT ***" + utility.RESET)
     show_student(top_student, student_list[top_student])

@@ -14,9 +14,11 @@ class TestExample1(unittest.TestCase):
         self.student_list = None
 
     def test_xanru_math_grades(self):
+        # This test make sures to check that Xanru's math scores are correct
         self.assertEqual(self.student_list["Xanru"]["Math"], [87, 85, 90])
 
     def test_xanru_math_grades_average(self):
+        # This test make sures Xanru's average score is correct
         self.assertAlmostEqual(sum(self.student_list["Xanru"]["Math"])
             / len(self.student_list["Xanru"]["Math"]), 87.33, delta=0.01)
 
@@ -32,7 +34,14 @@ class TestExample1(unittest.TestCase):
         self.assertIn("Simon", self.student_list)
         self.assertEqual(self.student_list["Simon"]["DIP"], [80, 85])
 
-    def test_jayden_english_average_score():
-        # This test make sures Jayden is in 
+    def test_jayden_english_grades(self):
+        # This test make sures to check that Jayden's english scores are correct
+        self.assertEqual(self.student_list["Jayden"]["English"], [95, 78, 90])
+
+    def test_jayden_english_grades_average(self):
+        # This test make sures Jayden's average score is correct
+        self.assertAlmostEqual(sum(self.student_list["Jayden"]["English"])
+            / len(self.student_list["Jayden"]["English"]), 87.67, delta=0.01)
+
 if __name__ == "__main__":
     unittest.main()
