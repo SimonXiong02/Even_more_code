@@ -2,6 +2,7 @@
 from student import *
 from score import *
 import student
+import utility
 
 # Show student info
 def show_student(name, subjects):
@@ -42,20 +43,21 @@ def main_loop():
             subject_scores.setdefault(subject, [])
             subject_scores[subject].extend(scores)
 
-    print("\n*** Total Average for Entire Class ***")
+    print(utility.BLUE + "\n*** Total Average for Entire Class ***" + utility.RESET)
     print("--------------------------------------")
     for subject, scores in subject_scores.items():
         average = sum(scores) / len(scores)
         print(subject, "average:", round(average, 2))
+    print("--------------------------------------")
 
     subject = input("\nPress enter to reveal the top student:\n")
-    print("\n*** TOP STUDENT ***")
+    print(utility.RED + "\n*** TOP STUDENT ***" + utility.RESET)
     show_student(top_student, student_list[top_student])
 
     subject_summary(student_list, subject)
 
 add_grade("Simon", "English", 85)
-add_grade("Simon", "English", 85)
+add_grade("Simon", "English", 100)
 
 # print(student.student_list)
 
