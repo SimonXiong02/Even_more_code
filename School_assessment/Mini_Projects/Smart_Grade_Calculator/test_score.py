@@ -1,0 +1,38 @@
+import unittest
+
+# from Smart_Grade_Calculator import student
+import student
+import score
+from student import *
+from score import *
+
+class TestExample1(unittest.TestCase):
+    def setUp(self):
+        self.student_list = student.student_list
+
+    def tearDown(self):
+        self.student_list = None
+
+    def test_xanru_math_grades(self):
+        self.assertEqual(self.student_list["Xanru"]["Math"], [87, 85, 90])
+
+    def test_xanru_math_grades_average(self):
+        self.assertAlmostEqual(sum(self.student_list["Xanru"]["Math"])
+            / len(self.student_list["Xanru"]["Math"]), 87.33, delta=0.01)
+
+    def test_add_simon_digital_grade(self):
+        # This test make sures no Simon in the student_list
+        self.assertNotIn("Simon", self.student_list)
+        # This test make sures to add Simon in the list and DIP score: 80
+        add_grade("Simon", "DIP", 80)
+        self.assertIn("Simon", self.student_list)
+        self.assertEqual(self.student_list["Simon"]["DIP"], [80])
+        # This test make sures to add a another score: 85, so now his score should be 80 and 85.
+        add_grade("Simon", "DIP", 85)
+        self.assertIn("Simon", self.student_list)
+        self.assertEqual(self.student_list["Simon"]["DIP"], [80, 85])
+
+    def test_jayden_english_average_score():
+        # This test make sures Jayden is in 
+if __name__ == "__main__":
+    unittest.main()
