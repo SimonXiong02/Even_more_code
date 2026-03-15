@@ -1,5 +1,8 @@
 # This program adds a new student's record into the student
+import score
 from score import calculate_average
+
+import utility
 from utility import *
 
 student_list = {
@@ -39,8 +42,9 @@ def add_grade(name, subject, score):
 
 def get_top_student(students):
 
-    if(not(utility.check_string(students))):
-        return ""
+    for student in students:
+        if(not(utility.check_string(student))):
+            return ""
 
     top_student = None
     highest_average_score = 0

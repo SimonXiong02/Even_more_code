@@ -1,8 +1,12 @@
 # The main program
-from student import *
-from score import *
 import student
+from student import *
+
+import score
+from score import *
+
 import utility
+from utility import *
 
 # Show student info
 def show_student(name, subjects):

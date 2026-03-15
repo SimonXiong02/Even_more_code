@@ -1,10 +1,12 @@
+import utility
 from utility import *
 # This program calculates the average score of each students subject
 
 def calculate_average(scores):
 
-    if(not(utility.check_score(scores))):
-        return -1
+    for score in scores:
+        if(not(utility.check_score(score))):
+            return -1
 
     return sum(scores) / len(scores)
 
@@ -12,7 +14,7 @@ def subject_summary(students, subject):
 
     if(not(utility.check_string(students))):
         return
-    elif(not(utilty.check_string(subject))):
+    elif(not(utility.check_string(subject))):
         return
 
     total = 0

@@ -26,13 +26,17 @@ class Test_Student_Score(unittest.TestCase):
         # This test make sures no Simon in the student_list
         self.assertNotIn("Simon", self.student_list)
         # This test make sures to add Simon in the list and DIP score: 80
-        add_grade("Simon", "DIP", "80")
+        add_grade("Simon", "DIP", 80)
         self.assertIn("Simon", self.student_list)
-        self.assertEqual(self.student_list["Simon"]["DIP"], ["80"])
+        self.assertEqual(self.student_list["Simon"]["DIP"], [80])
+
+        self.assertEqual(add_grade("Simon", "DIP", "56m"), False)
+        self.assertEqual(self.student_list["Simon"]["DIP"], [80])
+
         # This test make sures to add a another score: 85, so now his score should be 80 and 85.
-        add_grade("Simon", "DIP", "85")
+        add_grade("Simon", "DIP", 85)
         self.assertIn("Simon", self.student_list)
-        self.assertEqual(self.student_list["Simon"]["DIP"], ["80", "85"])
+        self.assertEqual(self.student_list["Simon"]["DIP"], [80, 85])
 
     def test_jayden_english_grades(self):
         # This test make sures to check that Jayden's english scores are correct
@@ -54,6 +58,12 @@ class Test_Student_Score(unittest.TestCase):
 
         self.assertEqual(inital_list_len + 1000 ,current_list_len)
         self.assertEqual(self.student_list["student999"]["Cooking"], [99])
+
+    def test_check_function(self):
+        self.assertEqual(utility.check_score("80"), True)
+        self.assertEqual(utility.check_score("80m"), False)
+
+
 
 if __name__ == "__main__":
     unittest.main()
