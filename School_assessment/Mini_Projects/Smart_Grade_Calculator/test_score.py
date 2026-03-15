@@ -6,7 +6,7 @@ import score
 from student import *
 from score import *
 
-class TestExample1(unittest.TestCase):
+class Test_Student_Score(unittest.TestCase):
     def setUp(self):
         self.student_list = student.student_list
 
@@ -42,6 +42,18 @@ class TestExample1(unittest.TestCase):
         # This test make sures Jayden's average score is correct
         self.assertAlmostEqual(sum(self.student_list["Jayden"]["English"])
             / len(self.student_list["Jayden"]["English"]), 87.67, delta=0.01)
+
+    def test_add_1000_students(self):
+        inital_list_len = len(student_list)
+
+        # add 1000 students
+        for student_id in range(0, 1000):
+            add_grade("student" + str(student_id), "Cooking", student_id % 100)
+
+        current_list_len = len(student_list)
+
+        self.assertEqual(inital_list_len + 1000 ,current_list_len)
+        self.assertEqual(self.student_list["student999"]["Cooking"], [99])
 
 if __name__ == "__main__":
     unittest.main()
