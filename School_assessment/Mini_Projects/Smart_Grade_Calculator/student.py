@@ -1,5 +1,6 @@
 # This program adds a new student's record into the student
 from score import calculate_average
+from utility import *
 
 student_list = {
     "Xanru":{"English":[90, 80, 75], "Math":[87, 85, 90], "Science":[89, 88], "PE":[60, 80]},
@@ -13,14 +14,34 @@ student_list = {
     }
 
 def add_grade(name, subject, score):
-    # If student doesn't exist, create them
-    student_list.setdefault(name, {})
+    # Check if name, subject and score is valid or not.
+    if(not(utility.check_string(name))):
+        return False
+    elif(not(utility.check_string(subject))):
+        return False
+    elif(not(utility.check_score(score))):
+        return False
 
-    # If student doesn't exist, create a new record
-    student_list[name].setdefault(subject, [])
-    student_list[name][subject].append(score)
+
+    # Checks if the score is less or equal than 100 and greater or equal than 0
+    if score <= 100 and score >= 0:
+        # If student doesn't exist, create them
+        student_list.setdefault(name, {})
+
+        # If student doesn't exist, create a new record
+        student_list[name].setdefault(subject, [])
+        student_list[name][subject].append(score)
+    else:
+        print("Score invalid, must be within [0,100]")
+        return False
+
+    return True
 
 def get_top_student(students):
+
+    if(not(utility.check_string(students))):
+        return ""
+
     top_student = None
     highest_average_score = 0
 
