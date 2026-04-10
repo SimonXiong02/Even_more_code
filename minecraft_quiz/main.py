@@ -1,179 +1,81 @@
 import tkinter as tk
-import random
+from tkinter import messagebox
+# import random
 from questions import question_list
 
-current_question = 0
-score = 0
-question_order = []
-incorrect_questions = []
 
-def start_quiz():
-    global current_question, score, question_order, incorrect_questions
+class QuizApp:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Quiz App")
 
-    score = 0
-    current_question = 0
-    incorrect_questions = []
+        self.q_index = 0
+        self.score = 0
+        self.time_left = 0
 
-    question_order = list(range(len(question_list)))
-    random.shuffle(question_order)
+        self.question_label = tk.Label(root, text="", font=("Arial", 16), wraplength=400)
+        self.question_label.pack(pady=20)
 
-    start_frame.pack_forget()
-    quiz_frame.pack()
+        self.var = tk.IntVar()
 
-    load_question()
+        self.option_buttons = []
+        for i in range(4):
+            btn = tk.Radiobutton(root, text="", variable=self.var, value=i, font=("Arial", 12))
+            btn.pack(anchor="w")
+            self.option_buttons.append(btn)
 
+        self.timer_label = tk.Label(root, text="", font=("Arial", 12))
+        self.timer_label.pack(pady=10)
 
-def load_question():
-    global timer
+        self.next_button = tk.Button(root, text="Next", command=self.next_question)
+        self.next_button.pack(pady=10)
 
-    if current_question >= len(question_list):
-        show_results()
-        return
-
-    q_index = question_order[current_question]
-    q_data = question_list[q_index]
-
-    question_label.config(text=q_data["question"])
-
-    for i, option in enumerate(q_data["options"]):
-        buttons[i].config(text=option, bg="grey")
-
-    start_timer()
-
-def check_answer(selected_option):
-    global current_question, score
-
-    q_index = question_order[current_question]
-    q_data = question_list[q_index]
-
-    correct_answer = q_data["answer"]
-
-    for btn in buttons:
-        btn.config(state="disabled")
-
-    if selected_option == correct_answer:
-        score += 1
-        feedback_label.config(text="Correct!", fg="green")
-    else:
-        feedback_label.config(text="Incorrect!", fg="red")
-
-    root.after(1000, next_question)
-
-def next_question():
-    global current_question
-
-    current_question += 1
-
-    feedback_label.config(text="")
-
-    for btn in buttons:
-        btn.config(state="normal")
-
-    load_question()
+        self.load_question()
 
 
-def start_timer():
-    global time_left
-    time_left = 10
-    update_timer()
+    def load_question(self):
+        if self.q_index >= len(question_list):
+            self.show_result()
+            return
+
+        q = question_list[self.q_index]
+        self.question_label.config(text=q["question"])
+
+        self.var.set(-1)
+
+        for i, option in enumerate(q["options"]):
+            self.option_buttons[i].config(text=option)
+
+        self.time_left = 10
+        self.update_timer()
 
 
-def update_timer():
-    global time_left, timer_id
+    def update_timer(self):
+        self.timer_label.config(text=f"Time left: {self.time_left}s")
 
-    timer_label.config(text=f"Time: {time_left}")
-
-    if time_left > 0:
-        time_left -= 1
-        root.after(1000, update_timer)
-    else:
-        handle_timeout()
-
-def handle_timeout():
-    global current_question
-
-    if current_question >= len(question_order):
-        return
-
-    q_index = question_order[current_question]
-    q_data = question_list[q_index]
-
-    feedback_label.config(text="Time's up!", fg="orange")
-
-    incorrect_questions.append({
-        "question": q_data["question"],
-        "correct": q_data["answer"],
-        "your_answer": "No answer"
-    })
-
-    root.after(1000, next_question)
-
-def show_results():
-    quiz_frame.pack_forget()
-    result_frame.pack()
-
-    result_text = f"Score: {score}/{len(question_list)}\n\n"
-
-    if incorrect_questions:
-        result_text += "Incorrect Questions:\n\n"
-
-        for q in incorrect_questions:
-            result_text += f"Q: {q['question']}\n"
-            result_text += f"Your answer: {q['your_answer']}\n"
-            result_text += f"Correct answer: {q['correct']}\n\n"
-    else:
-        result_text += "Perfect Score!"
-
-    result_label.config(text=result_text)
-
-def restart_quiz():
-    result_frame.pack_forget()
-    start_frame.pack()
+        if self.time_left > 0:
+            self.time_left -= 1
+            self.root.after(1000, self.update_timer)
+        else:
+            self.next_question()
 
 
-# --- UI ---
-root = tk.Tk()
-root.title("Quiz APP")
+    def next_question(self):
+        selected = self.var.get()
 
-# Start screen
-start_frame = tk.Frame(root)
-start_frame.pack()
+        if selected == question_list[self.q_index]["answer"]:
+            self.score += 1
 
-tk.Label(start_frame, text="Quiz Game", font=("Arial", 20)).pack(pady=20)
-tk.Button(start_frame, text="Start", command=start_quiz).pack()
+        self.q_index += 1
+        self.load_question()
 
-# Quiz screen
-quiz_frame = tk.Frame(root)
 
-question_label = tk.Label(quiz_frame, text="", font=("Arial", 14), wraplength=400)
-question_label.pack(pady=20)
+    def show_result(self):
+        messagebox.showinfo("Quiz Finished", f"Your score: {self.score}/{len(question_list)}")
+        self.root.quit()
 
-buttons = []
-for i in range(4):
-    btn = tk.Button(quiz_frame, text="", width=30, command=lambda i=i: check_answer(buttons[i].cget("text")))
-    btn.pack(pady=5)
-    buttons.append(btn)
 
-feedback_label = tk.Label(quiz_frame, text="", font=("Arial", 12))
-feedback_label.pack()
-
-timer_label = tk.Label(quiz_frame, text="Time: 30")
-timer_label.pack()
-
-# Result screen
-result_frame = tk.Frame(root)
-
-result_label = tk.Label(result_frame, text="", justify="left", wraplength=400)
-result_frame.pack(pady=20)
-
-tk.Button(result_frame, text="Restart", command=restart_quiz).pack()
-
-# Resolution Scaling
-root.geometry("1920x1080")
-root.minsize(600, 800)
-
-root.rowconfigure(0, weight=1)
-root.columnconfigure(0, weight=1)
-
-# Closing the mainloop
-root.mainloop()
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = QuizApp(root)
+    root.mainloop()
