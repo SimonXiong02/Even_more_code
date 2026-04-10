@@ -30,6 +30,9 @@ class QuizApp:
         self.next_button = tk.Button(root, text="Next", command=self.next_question)
         self.next_button.pack(pady=10)
 
+        self.feedback_label = tk.Label(root, text="", font=("Arial", 12))
+        self.feedback_label.pack()
+
         self.load_question()
 
 
@@ -60,14 +63,31 @@ class QuizApp:
             self.next_question()
 
 
-    def next_question(self):
+    def check_answer(self):
         selected = self.var.get()
+        correct = question_list[self.q_index]["answer"]
 
-        if selected == question_list[self.q_index]["answer"]:
+        if selected == -1:
+            return "no_answer"
+
+        if selected == correct:
             self.score += 1
+            return "correct"
+        else:
+            return "incorrect"
+
+    def next_question(self):
+        result = self.check_answer()
+
+        if result == "correct":
+            self.feedback_label.config(text="Correct!", fg="green")
+        elif result == "incorrect":
+            self.feedback_label.config(text="Incorrect!", fg="red")
+        else:
+            self.feedback_label.config(text="No answer selected!", fg="orange")
 
         self.q_index += 1
-        self.load_question()
+        self.root.after(1000, self.load_question)
 
 
     def show_result(self):
