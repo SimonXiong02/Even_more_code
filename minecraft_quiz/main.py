@@ -63,6 +63,19 @@ class QuizApp:
             self.next_question()
 
 
+    def check_answer(self):
+        selected = self.var.get()
+        correct = question_list[self.q_index]["answer"]
+
+        if selected == -1:
+            return "no_answer"
+
+        if selected == correct:
+            self.score += 1
+            return "correct"
+        else:
+            return "incorrect"
+
     def next_question(self):
         result = self.check_answer()
 
@@ -75,12 +88,6 @@ class QuizApp:
 
         self.q_index += 1
         self.root.after(1000, self.load_question)
-
-    def check_answer(self):
-        selected = self.var.get()
-        if self.q_index >= len(question_list):
-            self.show_result()
-            return
 
 
     def show_result(self):
