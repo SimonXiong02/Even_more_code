@@ -35,7 +35,16 @@ class QuizApp:
         self.feedback_label = tk.Label(root, text="", font=("Arial", 12))
         self.feedback_label.pack()
 
+        self.root.attributes("-fullscreen", True)
+        self.root.bind("<Escape>", lambda e: self.root.attributes("-fullscreen", False))
+        self.root.bind("<F11>", self.toggle_fullscreen)
+
         self.load_question()
+
+        # Switches to fullscreen
+    def toggle_fullscreen(self, event=None):
+        is_fullscreen = self.root.attributes("-fullscreen")
+        self.root.attributes("-fullscreen", not is_fullscreen)
 
     # Loads in the question
     def load_question(self):
@@ -51,9 +60,16 @@ class QuizApp:
 
         self.var.set(-1)
 
-        for i, option in enumerate(q["options"]):
-            self.option_buttons[i].config(text=option)
+        for btn in self.option_buttons:
+            btn.pack_forget()
 
+        for i, option in enumerate(q["options"]):
+            if i >= len(self.option_buttons):
+                btn = tk.Radiobutton(self.root, variable=self.var, value=i, font=("Arial", 12))
+                self.option_buttons.append(btn)
+
+            self.option_buttons[i].config(text=option)
+            self.option_buttons[i].pack(anchor="w")
 
         self.time_left = 10
         self.update_timer()
