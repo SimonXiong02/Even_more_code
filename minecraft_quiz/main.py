@@ -64,6 +64,9 @@ class QuizApp:
 
     # Error detection function
     def check_answer(self):
+        if self.q_index >= len(question_list):
+            return None
+
         selected = self.var.get()
         correct = question_list[self.q_index]["answer"]
 
