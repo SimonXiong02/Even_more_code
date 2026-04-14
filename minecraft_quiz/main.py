@@ -82,15 +82,6 @@ class QuizApp:
             self.show_result()
             return
 
-        #No answer selected
-        if selected == -1:
-            return "no_answer"
-
-        #Correct answer
-        if selected == correct:
-            return "correct"
-        else:
-            return "incorrect"
 
     def show_result(self):
         messagebox.showinfo("Quiz Finished", f"Your score: {self.score}/{len(question_list)}")
