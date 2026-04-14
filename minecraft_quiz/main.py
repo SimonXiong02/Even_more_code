@@ -95,10 +95,16 @@ class QuizApp:
 
         if result == "correct":
             self.feedback_label.config(text="Correct!", fg="green")
+            self.root.after(200, lambda: self.feedback_label.config(text=""))
+            delay = 800
         elif result == "incorrect":
             self.feedback_label.config(text="Incorrect!", fg="red")
+            self.root.after(800, lambda: self.feedback_label.config(text=""))
+            delay = 2400
         else:
             self.feedback_label.config(text="No answer selected!", fg="orange")
+            self.root.after(300, lambda: self.feedback_label.config(text=""))
+            delay = 1200
 
         self.q_index += 1
 
@@ -107,7 +113,8 @@ class QuizApp:
         #     return
 
         self.next_button.config(state="disabled")
-        self.root.after(1000, self.go_to_next_question)
+        self.root.after(delay, self.go_to_next_question)
+
 
     def go_to_next_question(self):
         self.q_index += 1
