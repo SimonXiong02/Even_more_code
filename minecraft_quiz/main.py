@@ -70,7 +70,7 @@ class QuizApp:
             self.feedback_label.config(text="Correct!", fg="green")
         elif result == "incorrect":
             self.feedback_label.config(text="Incorrect!", fg="red")
-        elif result == "no_answer":
+        else:
             self.feedback_label.config(text="No answer selected!", fg="orange")
 
         self.q_index += 1
@@ -81,6 +81,16 @@ class QuizApp:
         if self.q_index >= len(question_list):
             self.show_result()
             return
+
+        #No answer selected
+        if selected == -1:
+            return "no_answer"
+
+        #Correct answer
+        if selected == correct:
+            return "correct"
+        else:
+            return "incorrect"
 
     def show_result(self):
         messagebox.showinfo("Quiz Finished", f"Your score: {self.score}/{len(question_list)}")
