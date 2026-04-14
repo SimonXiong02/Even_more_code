@@ -81,7 +81,10 @@ class QuizApp:
 
     # Goes to the next question
     def next_question(self):
+        # Check answer first
         result = self.check_answer()
+
+        # print(result)
 
         if result == "correct":
             self.feedback_label.config(text="Correct!", fg="green")
@@ -91,8 +94,12 @@ class QuizApp:
             self.feedback_label.config(text="No answer selected!", fg="orange")
 
         self.q_index += 1
-        self.root.after(1000, self.load_question)
 
+        if self.q_index >= len(question_list):
+            self.show_result()
+            return
+
+        self.load_question()
 
     # Shows the result at the end of the quiz
     def show_result(self):
