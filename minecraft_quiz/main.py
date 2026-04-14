@@ -12,6 +12,7 @@ class QuizApp:
         self.q_index = 0
         self.score = 0
         self.time_left = 0
+        self.timer_id = None
 
         self.question_label = tk.Label(root, text="", font=("Arial", 16), wraplength=400)
         self.question_label.pack(pady=20)
@@ -37,6 +38,9 @@ class QuizApp:
 
     # Loads in the question
     def load_question(self):
+        if self.timer_id is not None:
+            self.root.after_cancel(self.timer_id)
+
         if self.q_index >= len(question_list):
             self.show_result()
             return
@@ -54,11 +58,14 @@ class QuizApp:
 
     # Updates the timer
     def update_timer(self):
+        if self.q_index >= len(question_list):
+            return
+
         self.timer_label.config(text=f"Time left: {self.time_left}s")
 
         if self.time_left > 0:
             self.time_left -= 1
-            self.root.after(1000, self.update_timer)
+            self.timer_id = self.root.after(1000, self.update_timer)
         else:
             self.next_question()
 
@@ -95,15 +102,29 @@ class QuizApp:
 
         self.q_index += 1
 
+        # if self.q_index >= len(question_list):
+        #     self.show_result()
+        #     return
+
+        self.next_button.config(state="disabled")
+        self.root.after(1000, self.go_to_next_question)
+
+    def go_to_next_question(self):
+        self.q_index += 1
+
         if self.q_index >= len(question_list):
             self.show_result()
             return
 
+        self.next_button.config(state="normal")
         self.load_question()
 
     # Shows the result at the end of the quiz
     def show_result(self):
-        messagebox.showinfo("Quiz Finished", f"Your score: {self.score}/{len(question_list)}")
+        if self.timer_id is not None:
+            self.root.after_cancel(self.timer_id)
+
+        messagebox.showinfo("Quiz Finished", f"Your question correction: {self.score}/{len(question_list)}")
         self.root.quit()
 
 # Closes the root
