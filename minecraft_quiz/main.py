@@ -3,7 +3,7 @@ from tkinter import messagebox
 # import random
 from questions import question_list
 
-
+# The main quiz app
 class QuizApp:
     def __init__(self, root):
         self.root = root
@@ -35,7 +35,7 @@ class QuizApp:
 
         self.load_question()
 
-
+    # Loads in the question
     def load_question(self):
         if self.q_index >= len(question_list):
             self.show_result()
@@ -52,7 +52,7 @@ class QuizApp:
         self.time_left = 10
         self.update_timer()
 
-
+    # Updates the timer
     def update_timer(self):
         self.timer_label.config(text=f"Time left: {self.time_left}s")
 
@@ -62,7 +62,7 @@ class QuizApp:
         else:
             self.next_question()
 
-
+    # Error detection function
     def check_answer(self):
         selected = self.var.get()
         correct = question_list[self.q_index]["answer"]
@@ -76,6 +76,7 @@ class QuizApp:
         else:
             return "incorrect"
 
+    # Goes to the next question
     def next_question(self):
         result = self.check_answer()
 
@@ -90,11 +91,12 @@ class QuizApp:
         self.root.after(1000, self.load_question)
 
 
+    # Shows the result at the end of the quiz
     def show_result(self):
         messagebox.showinfo("Quiz Finished", f"Your score: {self.score}/{len(question_list)}")
         self.root.quit()
 
-
+# Closes the root
 if __name__ == "__main__":
     root = tk.Tk()
     app = QuizApp(root)
