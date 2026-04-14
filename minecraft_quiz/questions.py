@@ -17,12 +17,12 @@ question_list = [
     {
         "question": "How many cave sounds are there in Minecraft?",
         "options": ["56", "96", "45", "49"],
-        "answer": 0
+        "answer": 3
     },
     {
         "question": "How many tick per second is minecraft runned by default?",
         "options": ["15", "35", "20", "45"],
-        "answer": 4
+        "answer": 2
     },
     {
         "question": "What is the most popular server of all time?",

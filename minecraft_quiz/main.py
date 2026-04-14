@@ -13,6 +13,7 @@ class QuizApp:
         self.score = 0
         self.time_left = 0
         self.timer_id = None
+        self.answered = False
 
         self.question_label = tk.Label(root, text="", font=("Arial", 16), wraplength=400)
         self.question_label.pack(pady=20)
@@ -53,8 +54,11 @@ class QuizApp:
         for i, option in enumerate(q["options"]):
             self.option_buttons[i].config(text=option)
 
+
         self.time_left = 10
         self.update_timer()
+        self.answered = False
+        self.next_button.config(state="normal")
 
     # Updates the timer
     def update_timer(self):
@@ -88,6 +92,11 @@ class QuizApp:
 
     # Goes to the next question
     def next_question(self):
+        if self.answered:
+            return
+
+        self.answered = True
+
         # Check answer first
         result = self.check_answer()
 
@@ -106,7 +115,7 @@ class QuizApp:
             self.root.after(300, lambda: self.feedback_label.config(text=""))
             delay = 1200
 
-        self.q_index += 1
+        # self.q_index += 1
 
         # if self.q_index >= len(question_list):
         #     self.show_result()
@@ -123,7 +132,7 @@ class QuizApp:
             self.show_result()
             return
 
-        self.next_button.config(state="normal")
+        # self.next_button.config(state="normal")
         self.load_question()
 
     # Shows the result at the end of the quiz
