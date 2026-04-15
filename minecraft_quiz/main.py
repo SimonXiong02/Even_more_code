@@ -7,7 +7,7 @@ from questions import question_list
 class QuizApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Quiz App")
+        self.root.title("Minecraft Quiz")
 
         self.q_index = 0
         self.score = 0
@@ -15,24 +15,24 @@ class QuizApp:
         self.timer_id = None
         self.answered = False
 
-        self.question_label = tk.Label(root, text="", font=("Arial", 16), wraplength=400)
+        self.question_label = tk.Label(root, text="", font=("MinecraftRegular-Bmg3.otf", 16), wraplength=400)
         self.question_label.pack(pady=20)
 
         self.var = tk.IntVar()
 
         self.option_buttons = []
         for i in range(4):
-            btn = tk.Radiobutton(root, text="", variable=self.var, value=i, font=("Arial", 12))
+            btn = tk.Radiobutton(root, text="", variable=self.var, value=i, font=("MinecraftRegular-Bmg3.otf", 12))
             btn.pack(anchor="w")
             self.option_buttons.append(btn)
 
-        self.timer_label = tk.Label(root, text="", font=("Arial", 12))
+        self.timer_label = tk.Label(root, text="", font=("MinecraftRegular-Bmg3.otf", 12))
         self.timer_label.pack(pady=10)
 
         self.next_button = tk.Button(root, text="Next", command=self.next_question)
         self.next_button.pack(pady=10)
 
-        self.feedback_label = tk.Label(root, text="", font=("Arial", 12))
+        self.feedback_label = tk.Label(root, text="", font=("MinecraftRegular-Bmg3.otf", 12))
         self.feedback_label.pack()
 
         self.root.attributes("-fullscreen", True)
@@ -65,7 +65,7 @@ class QuizApp:
 
         for i, option in enumerate(q["options"]):
             if i >= len(self.option_buttons):
-                btn = tk.Radiobutton(self.root, variable=self.var, value=i, font=("Arial", 12))
+                btn = tk.Radiobutton(self.root, variable=self.var, value=i, font=("MinecraftRegular-Bmg3.otf", 12))
                 self.option_buttons.append(btn)
 
             self.option_buttons[i].config(text=option)
