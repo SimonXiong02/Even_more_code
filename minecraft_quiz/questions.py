@@ -48,5 +48,10 @@ question_list = [
         "question": "Who is Salted?",
         "options": ["A Griefer", "A Redstoner", "A Noob", "A Pro", "A cheater", "A Owner"],
         "answer": 5
+    },
+    {
+        "question": "Where is Fruma?",
+        "options": ["Cheating", "Hacking", "In Wynncraft", "Originally Home", "Here", "In Hypixel", "Became a Legend"],
+        "answer": 2
     }
 ]
