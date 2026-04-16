@@ -1,7 +1,17 @@
 import tkinter as tk
 from tkinter import messagebox
-# import random
+from tkinter import font
 from questions import question_list
+from typing import Final
+
+# A second is 1000 milliseconds
+SECOND: Final = 1000
+
+# Timer count for each question
+TIMER_COUNTER: Final = 10
+
+# Font Name
+FONT_QUESTION: Final = "Arial"
 
 # The main quiz app
 class QuizApp:
@@ -15,24 +25,24 @@ class QuizApp:
         self.timer_id = None
         self.answered = False
 
-        self.question_label = tk.Label(root, text="", font=("MinecraftRegular-Bmg3.otf", 16), wraplength=400)
+        self.question_label = tk.Label(root, text="", font=(FONT_QUESTION, 25, "bold"), wraplength=400)
         self.question_label.pack(pady=20)
 
         self.var = tk.IntVar()
 
         self.option_buttons = []
         for i in range(4):
-            btn = tk.Radiobutton(root, text="", variable=self.var, value=i, font=("MinecraftRegular-Bmg3.otf", 12))
+            btn = tk.Radiobutton(root, text="", variable=self.var, value=i, font=(FONT_QUESTION, 20))
             btn.pack(anchor="w")
             self.option_buttons.append(btn)
 
-        self.timer_label = tk.Label(root, text="", font=("MinecraftRegular-Bmg3.otf", 12))
+        self.timer_label = tk.Label(root, text="", font=(FONT_QUESTION, 20))
         self.timer_label.pack(pady=10)
 
         self.next_button = tk.Button(root, text="Next", command=self.next_question)
         self.next_button.pack(pady=10)
 
-        self.feedback_label = tk.Label(root, text="", font=("MinecraftRegular-Bmg3.otf", 12))
+        self.feedback_label = tk.Label(root, text="", font=(FONT_QUESTION, 20))
         self.feedback_label.pack()
 
         self.root.attributes("-fullscreen", True)
@@ -48,6 +58,9 @@ class QuizApp:
 
     # Loads in the question
     def load_question(self):
+        # Clears the correction text
+        self.feedback_label.config(text="")
+
         if self.timer_id is not None:
             self.root.after_cancel(self.timer_id)
 
@@ -65,13 +78,15 @@ class QuizApp:
 
         for i, option in enumerate(q["options"]):
             if i >= len(self.option_buttons):
-                btn = tk.Radiobutton(self.root, variable=self.var, value=i, font=("MinecraftRegular-Bmg3.otf", 12))
+                btn = tk.Radiobutton(self.root, variable=self.var, value=i, font=(FONT_QUESTION, 20))
                 self.option_buttons.append(btn)
 
             self.option_buttons[i].config(text=option)
             self.option_buttons[i].pack(anchor="w")
 
-        self.time_left = 10
+
+        # Timer Loop Counts
+        self.time_left = TIMER_COUNTER
         self.update_timer()
         self.answered = False
         self.next_button.config(state="normal")
@@ -85,7 +100,7 @@ class QuizApp:
 
         if self.time_left > 0:
             self.time_left -= 1
-            self.timer_id = self.root.after(1000, self.update_timer)
+            self.timer_id = self.root.after((1 * SECOND), self.update_timer)
         else:
             self.next_question()
 
@@ -118,21 +133,18 @@ class QuizApp:
 
         if result == "correct":
             self.feedback_label.config(text="Correct!", fg="green")
-            self.root.after(200, lambda: self.feedback_label.config(text=""))
-            delay = 800
+            delay = (0.8 * SECOND)
         elif result == "incorrect":
             self.feedback_label.config(text="Incorrect!", fg="red")
-            self.root.after(800, lambda: self.feedback_label.config(text=""))
-            delay = 2400
+            delay = (2.5 * SECOND)
         else:
             self.feedback_label.config(text="No answer selected!", fg="orange")
-            self.root.after(300, lambda: self.feedback_label.config(text=""))
-            delay = 1200
+            delay = (3 * SECOND)
 
         self.next_button.config(state="disabled")
-        self.root.after(delay, self.go_to_next_question)
+        self.root.after(delay, self.finished_question)
 
-    def go_to_next_question(self):
+    def finished_question(self):
         self.q_index += 1
 
         if self.q_index >= len(question_list):
