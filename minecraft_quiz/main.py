@@ -117,6 +117,7 @@ class QuizApp:
 
         if selected == correct:
             self.score += 1
+
             return "correct"
         else:
             return "incorrect"
@@ -133,10 +134,10 @@ class QuizApp:
 
         if result == "correct":
             self.feedback_label.config(text="Correct!", fg="green")
-            delay = (0.8 * SECOND)
+            delay = (1 * SECOND)
         elif result == "incorrect":
             self.feedback_label.config(text="Incorrect!", fg="red")
-            delay = (2.5 * SECOND)
+            delay = (2 * SECOND)
         else:
             self.feedback_label.config(text="No answer selected!", fg="orange")
             delay = (3 * SECOND)
